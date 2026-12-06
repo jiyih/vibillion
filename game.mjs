@@ -15,6 +15,72 @@ let score = 0;
 let deadline = 0;
 let interval;
 let outcomes = [];
+let missed = [];
+let practiceQueue = [];
+let practiceIndex = 0;
+
+function showPracticePrompt(moveFocus = false) {
+  const question = practiceQueue[practiceIndex];
+  get("practice-form").hidden = !question;
+  get("practice-next").hidden = true;
+  get("practice-feedback").textContent = "";
+  get("practice-answer").value = "";
+  const prompt = get("practice-prompt");
+  prompt.textContent = question?.prompt ?? "Practice complete.";
+  get("practice-status").textContent = question
+    ? `Practice ${practiceIndex + 1} of ${practiceQueue.length} · Untimed`
+    : "";
+  if (moveFocus) prompt.focus();
+}
+
+function startPractice() {
+  const topic = get("practice-topic").value;
+  practiceQueue = missed.filter(question => !topic || question.topic === topic);
+  practiceIndex = 0;
+  showPracticePrompt();
+}
+
+function renderPractice() {
+  const topics = [...new Set(missed.map(question => question.topic))];
+  get("practice").hidden = false;
+  get("practice-options").hidden = !topics.length;
+  if (!topics.length) {
+    get("practice-status").textContent = "You answered every prompt. No missed topics to practice.";
+    return;
+  }
+  get("practice-topic").replaceChildren(
+    new Option("All missed topics", ""),
+    ...topics.map(topic => new Option(topic, topic))
+  );
+  startPractice();
+}
+
+function finishPractice(message) {
+  get("practice-form").hidden = true;
+  get("practice-feedback").textContent = message;
+  get("practice-next").hidden = false;
+  get("practice-next").focus();
+}
+
+get("practice-topic").addEventListener("change", startPractice);
+get("practice-next").addEventListener("click", () => {
+  practiceIndex += 1;
+  showPracticePrompt(true);
+});
+get("practice-reveal").addEventListener("click", () => {
+  finishPractice(`One accepted answer is ${practiceQueue[practiceIndex].answers[0][0]}.`);
+});
+get("practice-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = get("practice-answer");
+  const match = findAnswer(practiceQueue[practiceIndex], input.value);
+  if (match) {
+    finishPractice(`Accepted: ${match.answer}.`);
+    return;
+  }
+  get("practice-feedback").textContent = "Try another answer or reveal an example.";
+  input.select();
+});
 
 function renderReview() {
   const list = get("review-list");
@@ -50,6 +116,7 @@ function finish(message, points = 0) {
   deadline = 0;
   score += points;
   outcomes.push(message);
+  if (points === 0) missed.push(questions[index]);
   get("meter").value = score * 10;
   get("score").textContent = score;
   get("depth").textContent = `${(score * 10).toLocaleString()} m`;
@@ -71,6 +138,7 @@ function next() {
     description.textContent = `You scored ${score} of 700 points and reached ${(score * 10).toLocaleString()} meters.`;
     advance.textContent = "Play again";
     renderReview();
+    renderPractice();
     heading.focus();
     return;
   }
@@ -98,7 +166,9 @@ advance.addEventListener("click", () => {
     index = -1;
     score = 0;
     outcomes = [];
+    missed = [];
     get("review").hidden = true;
+    get("practice").hidden = true;
     get("meter").value = 0;
     get("score").textContent = 0;
     get("depth").textContent = "0 m";

@@ -151,3 +151,14 @@ button[type="submit"] { background: #f39eb4; border-color: #f39eb4; }
 .study-panel dd {
   margin: .15rem 0 .65rem;
 }
+
+#practice-form {
+  display: grid;
+  gap: .5rem;
+}
+
+.practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}

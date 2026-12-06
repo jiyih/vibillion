@@ -54,6 +54,25 @@
       <h2 id="review-title">Review this dive</h2>
       <div id="review-list"></div>
     </section>
+    <section id="practice" class="study-panel" aria-labelledby="practice-title" hidden>
+      <h2 id="practice-title">Practice missed topics</h2>
+      <p id="practice-status" role="status"></p>
+      <div id="practice-options">
+        <label for="practice-topic">Topic</label>
+        <select id="practice-topic"></select>
+        <p id="practice-prompt" tabindex="-1"></p>
+        <form id="practice-form">
+          <label for="practice-answer">Your practice answer</label>
+          <input id="practice-answer" required maxlength="180" autocomplete="off">
+          <div class="practice-actions">
+            <button type="submit">Check answer</button>
+            <button type="button" id="practice-reveal">Reveal answer</button>
+          </div>
+        </form>
+        <p id="practice-feedback" role="status"></p>
+        <button type="button" id="practice-next" hidden>Next practice prompt</button>
+      </div>
+    </section>
   </main>
 </body>
 </html>
