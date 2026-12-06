@@ -1,4 +1,4 @@
-import { dailyQuestions, findAnswer, tiers } from "./questions.mjs";
+import { randomQuestions, findAnswer, tiers } from "./questions.mjs";
 
 const get = id => document.getElementById(id);
 const screen = document.querySelector(".dive");
@@ -74,7 +74,7 @@ advance.addEventListener("click", () => {
     get("meter").value = 0;
     get("score").textContent = 0;
     get("depth").textContent = "0 m";
-    questions = dailyQuestions(new Date());
+    questions = randomQuestions();
   }
   next();
 });
@@ -89,15 +89,15 @@ form.addEventListener("submit", event => {
 
   const question = questions[index];
   const match = findAnswer(question, input.value);
-  if (match === -1) {
+  if (!match) {
     feedback.textContent = "That answer isn't in this prompt's answer bank. Try another phrase or skip.";
     feedback.hidden = false;
     input.select();
     return;
   }
 
-  const [tier, points] = tiers[match];
-  finish(`${question.answers[match][0]} · ${tier} · +${points} points`, points);
+  const [tier, points] = tiers[match.index];
+  finish(`${match.answer} · ${tier} · +${points} points`, points);
 });
 
 get("skip").addEventListener("click", () => finish("Skipped. +0 points."));
