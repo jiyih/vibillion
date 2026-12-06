@@ -1,6 +1,8 @@
 import { dailyQuestions, findAnswer, tiers } from "./questions.mjs";
 
 const get = id => document.getElementById(id);
+const screen = document.querySelector(".dive");
+const segments = [...get("segments").children];
 const heading = get("heading");
 const description = get("description");
 const form = get("answer-form");
@@ -24,6 +26,7 @@ function finish(message, points = 0) {
   deadline = 0;
   score += points;
   get("meter").value = score * 10;
+  get("score").textContent = score;
   get("depth").textContent = `${(score * 10).toLocaleString()} m`;
   form.hidden = true;
   feedback.hidden = false;
@@ -37,6 +40,7 @@ function next() {
   index += 1;
   feedback.hidden = true;
   if (index === questions.length) {
+    screen.dataset.screen = "results";
     get("round").hidden = true;
     heading.textContent = "Dive complete";
     description.textContent = `You scored ${score} of 700 points and reached ${(score * 10).toLocaleString()} meters.`;
@@ -46,8 +50,12 @@ function next() {
   }
 
   const question = questions[index];
+  screen.dataset.screen = "playing";
   get("round").hidden = false;
-  get("position").textContent = `Prompt ${index + 1} of ${questions.length} · Quiz ${question.quiz}`;
+  segments.forEach((segment, position) => {
+    segment.className = position < index ? "complete" : position === index ? "current" : "";
+  });
+  get("position").textContent = `Prompt ${index + 1} of ${questions.length}`;
   heading.textContent = question.prompt;
   description.textContent = question.topic;
   advance.hidden = true;
@@ -64,6 +72,7 @@ advance.addEventListener("click", () => {
     index = -1;
     score = 0;
     get("meter").value = 0;
+    get("score").textContent = 0;
     get("depth").textContent = "0 m";
     questions = dailyQuestions(new Date());
   }

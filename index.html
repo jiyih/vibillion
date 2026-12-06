@@ -8,33 +8,48 @@
   <script type="module" src="game.mjs"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="eyebrow">SI 212 DAILY DIVE</p>
-      <h1>Vibillion</h1>
+  <main class="dive" data-screen="home">
+    <div class="seascape" aria-hidden="true">
+      <div class="cloud cloud-left"></div><div class="cloud cloud-right"></div>
+      <div class="boat"><i></i></div>
+    </div>
+    <header class="masthead">
+      <span class="wordmark"><b>&gt;_</b> Prompt Dive</span>
+      <details class="help">
+        <summary>How to play</summary>
+        <p>Answer seven SI 212 prompts. You have 25 seconds per prompt. Less obvious answers score more and take you deeper.</p>
+      </details>
     </header>
-    <section class="depth" aria-label="Dive depth">
-      <div class="depth-label"><strong id="depth">0 m</strong><span>7,000 m maximum</span></div>
-      <progress id="meter" max="7000" value="0" aria-label="Depth in meters"></progress>
-    </section>
-    <section class="card" aria-labelledby="heading">
-      <div class="round" id="round" hidden>
-        <span id="position"></span><span id="clock"></span>
+    <div class="hero">
+      <p>The daily SI 212 concept check</p>
+      <h1>Vibillion</h1>
+    </div>
+    <header id="round" class="hud" hidden>
+      <div class="stat"><span>Depth</span><strong id="depth">0 m</strong></div>
+      <div class="position">
+        <div class="segments" id="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span id="position"></span>
       </div>
-      <h2 id="heading" tabindex="-1">Ready to dive?</h2>
-      <p id="description">Seven SI 212 scenarios. You have 25 seconds per prompt. Less obvious valid answers take you deeper.</p>
-      <form id="answer-form" hidden>
-        <label for="answer">Your answer</label>
-        <input id="answer" required maxlength="180" autocomplete="off" placeholder="Type a short phrase">
-        <div class="actions">
-          <button type="submit">Submit answer</button>
+      <div class="stat score"><span>Score</span><strong id="score">0</strong></div>
+    </header>
+    <section class="play-area" aria-labelledby="heading">
+      <div class="prompt">
+        <h2 id="heading" tabindex="-1">Ready to dive?</h2>
+        <p id="description">Seven SI 212 scenarios. You have 25 seconds per prompt. Less obvious valid answers take you deeper.</p>
+      </div>
+      <div class="controls">
+        <form id="answer-form" hidden>
+          <span id="clock" aria-label="Time remaining"></span>
+          <label class="sr-only" for="answer">Your answer</label>
+          <input id="answer" required maxlength="180" autocomplete="off" placeholder="Type one answer…">
+          <button type="submit">Dive</button>
           <button type="button" id="skip" class="secondary">Skip</button>
-        </div>
-      </form>
-      <p id="feedback" role="status" hidden></p>
-      <button id="advance" type="button">Start today's dive</button>
+        </form>
+        <p id="feedback" role="status" hidden></p>
+        <button id="advance" type="button"><span>Start daily dive ↓</span></button>
+        <progress id="meter" class="sr-only" max="7000" value="0" aria-label="Depth in meters"></progress>
+      </div>
     </section>
-    <footer>Rarity tiers are estimated for this edition.</footer>
   </main>
 </body>
 </html>
