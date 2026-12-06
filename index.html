@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vibillion · SI 212 Daily Dive</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SI 212 DAILY DIVE</p>
+      <h1>Vibillion</h1>
+    </header>
+    <section class="depth" aria-label="Dive depth">
+      <div class="depth-label"><strong id="depth">0 m</strong><span>7,000 m maximum</span></div>
+      <progress id="meter" max="7000" value="0" aria-label="Depth in meters"></progress>
+    </section>
+    <section class="card" aria-labelledby="heading">
+      <div class="round" id="round" hidden>
+        <span id="position"></span><span id="clock"></span>
+      </div>
+      <h2 id="heading" tabindex="-1">Ready to dive?</h2>
+      <p id="description">Seven SI 212 scenarios. You have 25 seconds per prompt. Less obvious valid answers take you deeper.</p>
+      <form id="answer-form" hidden>
+        <label for="answer">Your answer</label>
+        <input id="answer" required maxlength="180" autocomplete="off" placeholder="Type a short phrase">
+        <div class="actions">
+          <button type="submit">Submit answer</button>
+          <button type="button" id="skip" class="secondary">Skip</button>
+        </div>
+      </form>
+      <p id="feedback" role="status" hidden></p>
+      <button id="advance" type="button">Start today's dive</button>
+    </section>
+    <footer>Rarity tiers are estimated for this edition.</footer>
+  </main>
+</body>
+</html>
