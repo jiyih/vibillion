@@ -14,6 +14,30 @@ let index = -1;
 let score = 0;
 let deadline = 0;
 let interval;
+let outcomes = [];
+
+function renderReview() {
+  const list = get("review-list");
+  list.replaceChildren();
+  for (const [position, question] of questions.entries()) {
+    const entry = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = question.prompt;
+    const outcome = document.createElement("p");
+    outcome.textContent = outcomes[position];
+    const answers = document.createElement("dl");
+    for (const [tierIndex, [tier, points]] of tiers.entries()) {
+      const label = document.createElement("dt");
+      label.textContent = `${tier} · ${points} points`;
+      const options = document.createElement("dd");
+      options.textContent = question.answers[tierIndex].join(", ");
+      answers.append(label, options);
+    }
+    entry.append(summary, outcome, answers);
+    list.append(entry);
+  }
+  get("review").hidden = false;
+}
 
 function updateClock() {
   const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
@@ -25,6 +49,7 @@ function finish(message, points = 0) {
   clearInterval(interval);
   deadline = 0;
   score += points;
+  outcomes.push(message);
   get("meter").value = score * 10;
   get("score").textContent = score;
   get("depth").textContent = `${(score * 10).toLocaleString()} m`;
@@ -45,6 +70,7 @@ function next() {
     heading.textContent = "Dive complete";
     description.textContent = `You scored ${score} of 700 points and reached ${(score * 10).toLocaleString()} meters.`;
     advance.textContent = "Play again";
+    renderReview();
     heading.focus();
     return;
   }
@@ -71,6 +97,8 @@ advance.addEventListener("click", () => {
   if (index === -1 || index === questions.length) {
     index = -1;
     score = 0;
+    outcomes = [];
+    get("review").hidden = true;
     get("meter").value = 0;
     get("score").textContent = 0;
     get("depth").textContent = "0 m";
